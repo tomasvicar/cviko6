@@ -1,29 +1,19 @@
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()  # připravení okna pro vykreslení
+
+circle = plt.Circle((0, 0), 2, fill=False, color="blue")  # vytvoření kružnice
+ax.add_patch(circle)  # přidání kružnice do okna
+
+circle = plt.Circle((1, 1), 2, fill=False, color="red")  # vytvoření kružnice
+ax.add_patch(circle)
+
+circle = plt.Circle((-1, -1), 2, fill=False, color="green")  # vytvoření kružnice
+ax.add_patch(circle)
 
 
-from matplotlib import pyplot as plt
+ax.set_xlim(-5, 5) # nastavení rozsahu os, aby bylo vidět celý graf
+ax.set_ylim(-5, 5)
 
-signal = [float(line) for line in open("ekg_signal.txt", "r")]
-# with open("ekg_signal.txt", "r") as file:
-#     signal = [float(line) for line in file]
-    # signal = []
-    # for line in file:
-    #     signal.append(float(line))
-
-print(signal)
-
-
-plt.plot( signal)
-plt.show()
-
-
-
-
-
-
-
-
-
-
-
-
-
+ax.set_aspect("equal")  # nastavení stejného poměru os, aby kružnice vypadala jako kruh
+plt.show()  # zobrazení okna s kružnicí
